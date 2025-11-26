@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caviste des Plans - Carros</title>
+    
+    <!-- Tailwind CSS (Framework de style) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration des couleurs personnalisées -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bordeaux: {
+                            900: '#1a050c',
+                            800: '#2c0b15',
+                            700: '#4a1028',
+                        },
+                        gold: '#d4af37',
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+                        sans: ['"Helvetica Neue"', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Styles personnalisés supplémentaires */
+        body {
+            background-color: #2c0b15;
+            color: #e7e5e4; /* stone-200 */
+        }
+        .text-gold { color: #d4af37; }
+        .bg-gold { background-color: #d4af37; }
+        .border-gold { border-color: #d4af37; }
+        
+        /* Animation subtile pour le menu */
+        .nav-scrolled {
+            background-color: #1a050c;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .nav-transparent {
+            background-color: transparent;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        /* Styles pour le carousel */
+        .carousel-slide {
+            transition: opacity 0.7s ease-in-out;
+            opacity: 0;
+            position: absolute;
+            inset: 0;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 nav-transparent">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-xl md:text-2xl font-serif font-bold text-gold">
+                    Caviste des Plans
+                </span>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex space-x-8 text-stone-200 font-medium text-sm tracking-widest uppercase">
+                <a href="#accueil" class="hover:text-gold transition-colors">Accueil</a>
+                <a href="#propos" class="hover:text-gold transition-colors">À Propos</a>
+                <a href="#galerie" class="hover:text-gold transition-colors">Galerie</a>
+                <a href="#carte" class="hover:text-gold transition-colors">La Carte</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+
+            <!-- Menu Mobile Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gold focus:outline-none">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Overlay -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-bordeaux-900 text-white shadow-xl py-4 flex flex-col items-center space-y-4 border-b border-gold/30">
+            <a href="#accueil" class="mobile-link hover:text-gold">Accueil</a>
+            <a href="#propos" class="mobile-link hover:text-gold">À Propos</a>
+            <a href="#galerie" class="mobile-link hover:text-gold">Galerie</a>
+            <a href="#carte" class="mobile-link hover:text-gold">La Carte</a>
+            <a href="#contact" class="mobile-link hover:text-gold">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Image de fond (Mise à jour avec l'image demandée) -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxZOPPGAMjD3AdixihD4-yxcz1s8Sou8c_8liWdWvLigmDk0YSnmAHdN7L_MotA2QV-ijzpe6_F6AC1lEellubcPONAAXBfsUsqRncNObLFQpGXhI_wRk1ek_FGk8afRH7uLP6P=s1940-w1614-h1940-rw" 
+                alt="Cave à vin ambiance" 
+                class="w-full h-full object-cover object-center"
+                onerror="this.src='caviste_des_plans_004.jpg'"
+            >
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-bordeaux-800/80 via-bordeaux-800/50 to-bordeaux-800"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto mt-8">
+            <div class="mb-8 flex justify-center">
+                 <!-- CERCLE PHOTO PROFIL -->
+                 <div class="w-40 h-40 md:w-56 md:h-56 rounded-full border-[3px] border-gold flex items-center justify-center overflow-hidden bg-bordeaux-900 shadow-[0_0_40px_rgba(212,175,55,0.2)]">
+                    <!-- Utilisation du lien Google Image fourni -->
+                    <img 
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThJl3hhNTckoJFuEW3wvtX5246O1B7wPwdxNnqg83qVw&s=10" 
+                      alt="Caviste des Plans" 
+                      class="w-full h-full object-cover object-center"
+                      onerror="this.src='Logo Caviste des Plans.jpg'"
+                    >
+                 </div>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold mb-4 text-gold drop-shadow-lg">
+                Caviste des Plans
+            </h1>
+            <div class="w-24 h-1 bg-gold mx-auto mb-6"></div>
+            <p class="text-lg md:text-xl mb-10 font-light tracking-[0.2em] text-stone-200 uppercase">
+                Vins Fins • Spiritueux • Tapas
+            </p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="#carte" class="bg-gold text-bordeaux-800 px-10 py-3 font-bold hover:bg-yellow-600 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-sm rounded-sm">
+                    <i data-lucide="utensils-crossed" class="w-4 h-4"></i>
+                    Voir la Carte
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce text-gold">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- À Propos Section -->
+    <section id="propos" class="py-24 bg-bordeaux-800 relative overflow-hidden">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2">
+                    <div class="relative group">
+                        <!-- Cadre doré décoratif -->
+                        <div class="absolute top-4 left-4 w-full h-full border border-gold/30 z-0 hidden md:block transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                        
+                        <!-- Image MISE À JOUR : Portrait Michaël Schmitt -->
+                        <img 
+                            src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSwOG3TC850N3kqAKRFrWxYSk5dq09r3iGyB8ka1toSdBxcq9VabqYaYq8gqahkAuLrlOERjJ7_PwYmyHqE1NwWakqI-wXK7NjFN1EtYzp1BBdMreNybpa-IIyAWCPqbG6QcilnP=s1940-w1614-h1940-rw" 
+                            alt="Michaël Schmitt - Caviste des Plans" 
+                            class="relative z-10 shadow-2xl w-full object-cover h-[500px] object-top"
+                            onerror="this.src='https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80'"
+                        >
+                    </div>
+                </div>
+                <div class="md:w-1/2 text-left">
+                    <div class="flex items-center gap-4 mb-4">
+                         <div class="h-[1px] w-12 bg-gold"></div>
+                         <h2 class="text-sm font-bold tracking-[0.2em] text-gold uppercase">L'Esprit du Lieu</h2>
+                    </div>
+                    <h3 class="text-3xl md:text-5xl font-serif text-white mb-8 leading-tight">
+                        Passion & <br/> <span class="text-gold italic">Savoir-Faire</span>
+                    </h3>
+                    <p class="text-stone-300 mb-6 leading-relaxed font-light text-lg">
+                        Au cœur des Plans de Carros, le <strong>Caviste des Plans</strong> est bien plus qu'une simple cave. C'est un lieu de vie, de rencontre et de partage imaginé par Michaël Schmitt.
+                    </p>
+                    <p class="text-stone-300 mb-8 leading-relaxed font-light text-lg">
+                        Ici, on prend le temps. Le temps de choisir une bouteille conseillée avec justesse, ou le temps de s'asseoir pour déguster un verre accompagné de produits authentiques. L'atmosphère y est tamisée, les arômes envoutants et l'accueil toujours chaleureux.
+                    </p>
+                    
+                    <div class="inline-block border border-gold/50 px-6 py-3">
+                         <span class="font-serif italic text-xl text-gold">Michaël Schmitt</span>
+                         <span class="block text-xs uppercase tracking-widest text-stone-400 mt-1">Sommelier Conseil</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION GALERIE PHOTO (CAROUSEL) -->
+    <section id="galerie" class="py-16 bg-bordeaux-900 border-t border-gold/10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-sm font-bold tracking-[0.2em] text-gold uppercase mb-2">En Images</h2>
+                <h3 class="text-3xl font-serif text-white">L'Ambiance de la Cave</h3>
+            </div>
+            
+            <div class="relative max-w-4xl mx-auto h-[300px] md:h-[500px] rounded-lg overflow-hidden border border-gold/30 shadow-2xl bg-black">
+                <!-- Slides Container -->
+                <div id="carousel-container" class="w-full h-full relative">
+                    <!-- Photo 1 -->
+                    <div class="carousel-slide active">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzvq-StYRDs6G0HqhIKayN7y47SHS8RqlepLEoSkGDQdTnA7MW9NfnT7r6TWlwhpUMT1dFU_Kdibpq-W3USzEY8YP1ctnWc0gdsp165E3vhTtRbCTw-fJn7WAJi28GKN5vkPJb-=s1940-w1614-h1940-rw" alt="Ambiance Cave 1" class="w-full h-full object-cover object-center">
+                    </div>
+                    <!-- Photo 2 -->
+                    <div class="carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxZOPPGAMjD3AdixihD4-yxcz1s8Sou8c_8liWdWvLigmDk0YSnmAHdN7L_MotA2QV-ijzpe6_F6AC1lEellubcPONAAXBfsUsqRncNObLFQpGXhI_wRk1ek_FGk8afRH7uLP6P=s1940-w1614-h1940-rw" alt="Ambiance Cave 2" class="w-full h-full object-cover object-center">
+                    </div>
+                    <!-- Photo 3 -->
+                    <div class="carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzIPlgIsCpQT_LKfWrbMg5BIJJdcSkwcpyZhJZtw9d8-zvFoKF3jMHYPuST7CLMrjdTbWiDVIsr8r3WZIw_XPd0Sk72Bc_LEUqPTc7BQMEpZvX0amBJOdFU1375HcmlETAi45L7pEB-z6I=s1940-w1614-h1940-rw" alt="Ambiance Cave 3" class="w-full h-full object-cover object-center">
+                    </div>
+                    <!-- Photo 4 -->
+                    <div class="carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSyB7SdBJ3va6ayVBlMi9dYH5m5ufkO6B4xWvtP9jCk3mdeXENu3kdV226xt8n_9tDPCU2dJD2-xFkJ5-aBZeeBOJSCGhH0oN--vXVVzBXPE74mcq3D360GdZp6Eb1ECDcEz86ZaxteGsd0i=s1940-w1614-h1940-rw" alt="Ambiance Cave 4" class="w-full h-full object-cover object-center">
+                    </div>
+                    <!-- Photo 5 -->
+                    <div class="carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/p/AF1QipOQzt6-VPE-hgn7ukn2_XpwiezFCfJ_j-vzbsiA=w367-h459-n-k-no-nu" alt="Ambiance Cave 5" class="w-full h-full object-cover object-center">
+                    </div>
+                    <!-- Photo 6 (Anciennement 7) -->
+                    <div class="carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSxrzUd6fxRu_YZ-nyStCtxFgKBGYekEi2dX1zc0dsPEOWvtyJI3aP550zF1L7slANd_iC6ETJLcvpja7Ftj96FjFum9IQoFmtTGbWbXH5G2Qx44JbPtG9eTovzlZfdAS7O2A_KmbA=s1940-w1614-h1940-rw" alt="Ambiance Cave 6" class="w-full h-full object-cover object-center">
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button onclick="prevSlide()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 p-2 rounded-full text-white hover:bg-gold hover:text-bordeaux-900 transition-colors z-10">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 p-2 rounded-full text-white hover:bg-gold hover:text-bordeaux-900 transition-colors z-10">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Indicators (Mis à jour : 6 points) -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+                    <button onclick="goToSlide(0)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-gold transition-colors indicator active-indicator"></button>
+                    <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-gold transition-colors indicator"></button>
+                    <button onclick="goToSlide(2)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-gold transition-colors indicator"></button>
+                    <button onclick="goToSlide(3)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-gold transition-colors indicator"></button>
+                    <button onclick="goToSlide(4)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-gold transition-colors indicator"></button>
+                    <button onclick="goToSlide(5)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-gold transition-colors indicator"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Carte / Menu -->
+    <section id="carte" class="py-24 bg-bordeaux-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold tracking-[0.2em] text-gold uppercase mb-4">La Cave à Manger</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-white">Sélection du Moment</h3>
+                <div class="w-16 h-[2px] bg-gold mx-auto mt-6"></div>
+            </div>
+
+            <!-- Onglets -->
+            <div class="flex justify-center mb-16">
+                <div class="flex space-x-8">
+                    <button id="tab-vins" class="text-lg md:text-xl font-serif italic transition-all pb-2 text-gold border-b border-gold" onclick="switchTab('vins')">
+                        Vins au Verre
+                    </button>
+                    <button id="tab-tapas" class="text-lg md:text-xl font-serif italic transition-all pb-2 text-stone-500 hover:text-stone-300 border-b border-transparent" onclick="switchTab('tapas')">
+                        Tapas & Planches
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenu Carte : VINS -->
+            <div id="content-vins" class="grid md:grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Blancs -->
+                <div class="bg-bordeaux-800 p-8 md:p-10 border-l-2 border-gold/50 hover:bg-bordeaux-700 transition-colors duration-300">
+                    <h4 class="text-2xl font-serif text-gold mb-8">Vins Blancs (15cl)</h4>
+                    <ul class="space-y-8">
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">La Douceur</span>
+                                <span class="text-gold font-bold text-lg ml-4">5,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">IGP Gascogne, Domaine de Tariquet</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">La Rondeur</span>
+                                <span class="text-gold font-bold text-lg ml-4">6,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Mono-Cépage du Moment</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">La Franchise</span>
+                                <span class="text-gold font-bold text-lg ml-4">6,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Mono-Cépage du Moment</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Rouges -->
+                <div class="bg-bordeaux-800 p-8 md:p-10 border-l-2 border-gold/50 hover:bg-bordeaux-700 transition-colors duration-300">
+                    <h4 class="text-2xl font-serif text-gold mb-8">Vins Rouges (15cl)</h4>
+                    <ul class="space-y-8">
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">La Gironde</span>
+                                <span class="text-gold font-bold text-lg ml-4">5,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">AOC Bordeaux, Chateau Chapelle Bérard</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Le Fruité</span>
+                                <span class="text-gold font-bold text-lg ml-4">6,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Mono-Cépage du Moment</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">L'Ensoleillé</span>
+                                <span class="text-gold font-bold text-lg ml-4">6,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Mono-Cépage du Moment</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Rosés & Bières -->
+                <div class="bg-bordeaux-800 p-8 md:p-10 border-l-2 border-gold/50 hover:bg-bordeaux-700 transition-colors duration-300">
+                    <h4 class="text-2xl font-serif text-gold mb-8">Rosés & Bières</h4>
+                    <ul class="space-y-8">
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">La Fraicheur (Rosé)</span>
+                                <span class="text-gold font-bold text-lg ml-4">5,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">AOP Côtes de Provence</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Bières Brasserie d'Acqui</span>
+                                <span class="text-gold font-bold text-lg ml-4">4,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">IPA e Basta, La Bellanda (33cl)</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Softs</span>
+                                <span class="text-gold font-bold text-lg ml-4">2,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Coca, Coca-Zéro, Ice Tea (33cl)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contenu Carte : TAPAS (Caché par défaut) -->
+            <div id="content-tapas" class="hidden grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Planchettes -->
+                <div class="bg-bordeaux-800 p-8 md:p-10 border-l-2 border-gold/50 hover:bg-bordeaux-700 transition-colors duration-300">
+                    <h4 class="text-2xl font-serif text-gold mb-8">Planchettes</h4>
+                    <ul class="space-y-8">
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Planche Mixte (2p)</span>
+                                <span class="text-gold font-bold text-lg ml-4">17,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Charcuteries et Fromages</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Planche Mixte (3p)</span>
+                                <span class="text-gold font-bold text-lg ml-4">26,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Charcuteries et Fromages</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Planche Charcuterie</span>
+                                <span class="text-gold font-bold text-lg ml-4">12,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Camemberts -->
+                <div class="bg-bordeaux-800 p-8 md:p-10 border-l-2 border-gold/50 hover:bg-bordeaux-700 transition-colors duration-300">
+                    <h4 class="text-2xl font-serif text-gold mb-8">Camemberts Rôtis</h4>
+                    <ul class="space-y-8">
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Miel et Pignons</span>
+                                <span class="text-gold font-bold text-lg ml-4">11,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Fondant et sucré-salé</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Huile de Truffes</span>
+                                <span class="text-gold font-bold text-lg ml-4">12,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Parfumé et élégant</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Toasts -->
+                <div class="bg-bordeaux-800 p-8 md:p-10 border-l-2 border-gold/50 hover:bg-bordeaux-700 transition-colors duration-300">
+                    <h4 class="text-2xl font-serif text-gold mb-8">Toasts & Autres</h4>
+                    <ul class="space-y-8">
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Tartinade Avocats</span>
+                                <span class="text-gold font-bold text-lg ml-4">13,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">Brebis, pomme verte et pesto</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Croque-Monsieur</span>
+                                <span class="text-gold font-bold text-lg ml-4">13,50 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">La spécialité des frangins</span>
+                        </li>
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Soupe du Moment</span>
+                                <span class="text-gold font-bold text-lg ml-4">8,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-2"></div>
+                            <span class="text-sm text-stone-400 font-light italic">En saison uniquement</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Saucissons -->
+                <div class="bg-bordeaux-800 p-8 md:p-10 border-l-2 border-gold/50 hover:bg-bordeaux-700 transition-colors duration-300">
+                    <h4 class="text-2xl font-serif text-gold mb-8">Saucissons</h4>
+                    <ul class="space-y-6">
+                        <li class="flex flex-col group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="font-medium text-lg text-stone-200">Saucisson (La Pièce)</span>
+                                <span class="text-gold font-bold text-lg ml-4">5,00 €</span>
+                            </div>
+                            <div class="w-full h-[1px] bg-gold/10 mb-4"></div>
+                            <p class="text-stone-300 mb-3 text-sm tracking-wider uppercase">Nos Parfums :</p>
+                            <ul class="space-y-2 text-stone-400 font-light italic list-disc list-inside">
+                                <li>Nature</li>
+                                <li>Noix</li>
+                                <li>Herbes de Provence</li>
+                                <li>Cantal</li>
+                                <li>Beaufort</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Pratiques / Contact -->
+    <section id="contact" class="py-0 bg-bordeaux-800">
+        <div class="flex flex-col md:flex-row min-h-[500px]">
+          
+          <!-- Colonne Infos - Gauche -->
+          <div class="md:w-1/2 p-12 md:p-20 flex flex-col justify-center bg-bordeaux-800 relative">
+            <h3 class="text-4xl font-serif mb-12 text-gold">Nous Trouver</h3>
+            
+            <div class="space-y-10 border-l border-gold/20 pl-8 ml-2">
+              <div class="relative">
+                <div class="absolute -left-[41px] top-1 bg-bordeaux-800 p-1 text-gold">
+                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-serif text-xl text-white mb-2">Adresse</h4>
+                <p class="text-stone-300 font-light">18 Bd de la République</p>
+                <p class="text-stone-300 font-light">06510 Carros (Les Plans)</p>
+              </div>
+
+              <div class="relative">
+                <div class="absolute -left-[41px] top-1 bg-bordeaux-800 p-1 text-gold">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-serif text-xl text-white mb-2">Réservation</h4>
+                <p class="text-stone-300 font-light">06 58 43 91 51</p>
+              </div>
+
+              <div class="relative">
+                <div class="absolute -left-[41px] top-1 bg-bordeaux-800 p-1 text-gold">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-serif text-xl text-white mb-4">Horaires d'Ouverture</h4>
+                <!-- HORAIRES DETAILLES MIS A JOUR -->
+                <ul class="text-stone-300 font-light space-y-3 text-sm leading-relaxed">
+                   <li class="flex flex-col sm:flex-row sm:justify-between w-full max-w-xs border-b border-stone-800 pb-1">
+                       <span class="font-medium text-stone-200">Lundi</span> 
+                       <span class="italic text-stone-500">Fermé</span>
+                   </li>
+                   <li class="flex flex-col sm:flex-row sm:justify-between w-full max-w-xs border-b border-stone-800 pb-1">
+                       <span class="font-medium text-stone-200">Mardi - Vendredi</span> 
+                       <span>15:30 - 20:00</span>
+                   </li>
+                   <li class="flex flex-col sm:flex-row sm:justify-between w-full max-w-xs border-b border-stone-800 pb-1">
+                       <span class="font-medium text-stone-200">Samedi</span> 
+                       <span>10:00 - 13:00 / 15:30 - 20:00</span>
+                   </li>
+                   <li class="flex flex-col sm:flex-row sm:justify-between w-full max-w-xs pt-1">
+                       <span class="font-medium text-stone-200">Dimanche</span> 
+                       <span>10:00 - 13:00</span>
+                   </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-16 flex gap-6 pl-2">
+              <a href="https://www.facebook.com/cavistedesplans/" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-gold transition-colors">
+                <i data-lucide="facebook" class="w-6 h-6"></i>
+              </a>
+              <a href="https://www.instagram.com/cavistedesplans?igsh=b2NlNDNxZGg3cnpl" target="_blank" rel="noopener noreferrer" class="text-stone-400 hover:text-gold transition-colors">
+                <i data-lucide="instagram" class="w-6 h-6"></i>
+              </a>
+              <a href="mailto:cavistedesplans@gmail.com" class="text-stone-400 hover:text-gold transition-colors">
+                <i data-lucide="mail" class="w-6 h-6"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Colonne Map - Droite -->
+          <div class="md:w-1/2 bg-stone-900 relative min-h-[400px]">
+            <!-- Iframe Google Maps -->
+            <iframe 
+              src="https://maps.google.com/maps?q=18%20Bd%20de%20la%20R%C3%A9publique%2C%2006510%20Carros&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%" 
+              height="100%" 
+              style="border:0; filter: grayscale(0.8) contrast(1.2) opacity(0.8);"
+              allowfullscreen="" 
+              loading="lazy"
+              title="Localisation Caviste des Plans"
+              class="absolute inset-0 w-full h-full"
+            ></iframe>
+            <div class="absolute inset-0 bg-bordeaux-800 mix-blend-color pointer-events-none opacity-40"></div>
+          </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-bordeaux-900 text-stone-500 py-12 border-t border-gold/10">
+        <div class="container mx-auto px-4 text-center">
+            <img 
+             src="CAVISTE-DES-PLANS-signature-email.png" 
+             alt="Signature" 
+             class="h-16 mx-auto mb-8 opacity-70"
+             onerror="this.style.display = 'none'"
+            >
+            <div class="flex justify-center gap-8 text-xs tracking-[0.2em] uppercase mb-4">
+                <a href="#accueil" class="hover:text-gold">Accueil</a>
+                <a href="#carte" class="hover:text-gold">Carte</a>
+                <a href="#contact" class="hover:text-gold">Contact</a>
+            </div>
+            <p class="text-xs text-stone-600 mt-8">© 2025 Caviste des Plans • Carros</p>
+        </div>
+    </footer>
+
+    <!-- Scripts Logic -->
+    <script>
+        // Initialiser les icônes Lucide
+        lucide.createIcons();
+
+        // Gestion du Menu Mobile
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Gestion de la Navbar au scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('nav-transparent');
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.add('nav-transparent');
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Gestion des Onglets (Tabs) Menu
+        function switchTab(tab) {
+            const btnVins = document.getElementById('tab-vins');
+            const btnTapas = document.getElementById('tab-tapas');
+            const contentVins = document.getElementById('content-vins');
+            const contentTapas = document.getElementById('content-tapas');
+
+            if (tab === 'vins') {
+                // Style Boutons
+                btnVins.classList.add('text-gold', 'border-gold');
+                btnVins.classList.remove('text-stone-500', 'border-transparent');
+                
+                btnTapas.classList.remove('text-gold', 'border-gold');
+                btnTapas.classList.add('text-stone-500', 'border-transparent');
+
+                // Contenu
+                contentVins.classList.remove('hidden');
+                contentTapas.classList.add('hidden');
+            } else {
+                // Style Boutons
+                btnTapas.classList.add('text-gold', 'border-gold');
+                btnTapas.classList.remove('text-stone-500', 'border-transparent');
+                
+                btnVins.classList.remove('text-gold', 'border-gold');
+                btnVins.classList.add('text-stone-500', 'border-transparent');
+
+                // Contenu
+                contentTapas.classList.remove('hidden');
+                contentVins.classList.add('hidden');
+            }
+        }
+
+        // LOGIQUE CAROUSEL
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        function showSlide(index) {
+            // Gérer le bouclage
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+
+            // Mettre à jour les classes active
+            slides.forEach((slide, i) => {
+                if (i === currentSlide) {
+                    slide.classList.add('active');
+                    slide.style.opacity = '1';
+                    slide.style.position = 'relative';
+                } else {
+                    slide.classList.remove('active');
+                    slide.style.opacity = '0';
+                    slide.style.position = 'absolute';
+                }
+            });
+
+            // Mettre à jour les indicateurs
+            indicators.forEach((ind, i) => {
+                if (i === currentSlide) {
+                    ind.classList.add('bg-gold', 'scale-125');
+                    ind.classList.remove('bg-white/50');
+                } else {
+                    ind.classList.remove('bg-gold', 'scale-125');
+                    ind.classList.add('bg-white/50');
+                }
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+            resetInterval();
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+            resetInterval();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetInterval();
+        }
+
+        function startInterval() {
+            slideInterval = setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000); // Change every 5 seconds
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Démarrer le carousel
+        startInterval();
+        showSlide(0); // Initial display
+
+    </script>
+</body>
+</html>
